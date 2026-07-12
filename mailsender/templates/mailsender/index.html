@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'mailsender/style.css' %}">
+    <title>Auto Email Service</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Auto Email Service</h1>
+
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="address">To:</label>
+            <input id="address" type="email" name="address" placeholder="recipient@example.com" required>
+
+            <label for="subject">Subject:</label>
+            <input id="subject" type="text" name="subject" placeholder="Email subject" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+
+            <input type="submit" value="Send Email">
+        </form>
+
+        {% if result %}
+        <p class="result {% if 'Error' in result %}error{% else %}success{% endif %}">
+            {{ result }}
+        </p>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AutoMailPro. All rights reserved.</p>
+    </footer>
+</body>
+</html>

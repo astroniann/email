@@ -1,0 +1,24 @@
+{% extends 'mailsender/base.html' %}
+
+{% block title %}Bulk Email{% endblock %}
+{% block page_title %}Bulk Email{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <p class="form-description">Upload a CSV file with email addresses in the first column to send bulk emails.</p>
+    <div class="csv-info">CSV format: each row should have an email address in the first column. The first row is treated as a header and will be skipped.</div>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <span class="field-error">{{ field.errors.0 }}</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Start Bulk Send</button>
+    </form>
+</div>
+{% endblock %}

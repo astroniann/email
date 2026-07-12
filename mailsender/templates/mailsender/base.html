@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'mailsender/style.css' %}">
+    <title>{% block title %}Auto Email Service{% endblock %}</title>
+</head>
+<body class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>AutoMail<span>Pro</span></h2>
+        </div>
+
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="{% url 'mailsender:dashboard' %}">◈ Dashboard</a></li>
+                <li><a href="{% url 'mailsender:compose' %}">✉ Compose</a></li>
+                <li><a href="{% url 'mailsender:schedule' %}">⏰ Schedule</a></li>
+                <li><a href="{% url 'mailsender:bulk' %}">📋 Bulk Send</a></li>
+                <li><a href="{% url 'mailsender:recurring' %}">🔁 Recurring</a></li>
+                <li><a href="{% url 'mailsender:email_log' %}">📊 Email Log</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            {% if user.is_authenticated %}
+                <p>Logged in as {{ user.username }}</p>
+                <a href="{% url 'mailsender:logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'mailsender:login' %}">Login</a>
+                <a href="{% url 'mailsender:signup' %}">Sign Up</a>
+            {% endif %}
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <header class="content-header">
+            <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+        </header>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="content-body">
+            {% block content %}{% endblock %}
+        </div>
+
+        <footer>
+            <p>&copy; 2026 AutoMailPro. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
